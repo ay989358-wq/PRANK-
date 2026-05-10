@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>System Access Panel</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #0d1117;
+      color: #00ff99;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 700px;
+      background: #161b22;
+      border: 2px solid #00ff99;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 0 30px rgba(0,255,153,0.3);
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 32px;
+      margin-bottom: 15px;
+      color: #00ffcc;
+    }
+
+    p {
+      margin-bottom: 25px;
+      color: #c9d1d9;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+    }
+
+    button {
+      padding: 15px;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      background: #00ff99;
+      color: #000;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: #00cc77;
+    }
+
+    .terminal {
+      margin-top: 25px;
+      background: #000;
+      border-radius: 12px;
+      padding: 15px;
+      height: 180px;
+      overflow-y: auto;
+      text-align: left;
+      color: #00ff66;
+      font-family: monospace;
+      font-size: 14px;
+    }
+
+    .warning {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255,0,0,0.9);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      z-index: 999;
+      color: white;
+      text-align: center;
+    }
+
+    .warning h2 {
+      font-size: 50px;
+      margin-bottom: 20px;
+      animation: blink 0.5s infinite;
+    }
+
+    @keyframes blink {
+      50% {
+        opacity: 0.2;
+      }
+    }
+
+    .close-btn {
+      margin-top: 20px;
+      padding: 15px 30px;
+      font-size: 18px;
+      background: white;
+      color: red;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>⚠ Secure System Control ⚠</h1>
+    <p>Restricted Administrative Access Detected</p>
+
+    <div class="buttons">
+      <button onclick="runPrank('Scanning Device...')">Scan Device</button>
+      <button onclick="runPrank('Accessing Private Files...')">Open Private Files</button>
+      <button onclick="runPrank('Tracking Current Location...')">Track Location</button>
+      <button onclick="runPrank('Uploading Data to Server...')">Upload Data</button>
+      <button onclick="runPrank('Connecting to Satellite...')">Satellite Connect</button>
+      <button onclick="triggerWarning()">Delete All Data</button>
+    </div>
+
+    <div class="terminal" id="terminal">
+      > System Ready...<br>
+    </div>
+  </div>
+
+  <div class="warning" id="warningScreen">
+    <h2>⚠ SYSTEM BREACH DETECTED ⚠</h2>
+    <p>Your files are being encrypted...<br><br>😂 YOU ARE PRANKED 😂<br><br><b>By THE ONE AND ONLY ADARSH YADAV</b></p>
+    <button class="close-btn" onclick="closeWarning()">Close</button>
+  </div>
+
+  <script>
+    const terminal = document.getElementById('terminal');
+
+    function addLine(text) {
+      terminal.innerHTML += '> ' + text + '<br>';
+      terminal.scrollTop = terminal.scrollHeight;
+    }
+
+    function runPrank(action) {
+      addLine(action);
+
+      let fakeMessages = [
+        'Connecting to secure server...',
+        'Bypassing firewall...',
+        'Decrypting hidden files...',
+        'Access granted...',
+        'Downloading secret data...',
+        'Process complete.'
+      ];
+
+      let i = 0;
+
+      let interval = setInterval(() => {
+        addLine(fakeMessages[i]);
+        i++;
+
+        if (i >= fakeMessages.length) {
+          clearInterval(interval);
+        }
+      }, 700);
+    }
+
+    function triggerWarning() {
+      document.getElementById('warningScreen').style.display = 'flex';
+      document.body.style.background = 'black';
+      navigator.vibrate?.([200,100,200]);
+    }
+
+    function closeWarning() {
+      document.getElementById('warningScreen').style.display = 'none';
+    }
+  </script>
+
+</body>
+</html>
